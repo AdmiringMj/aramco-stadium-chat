@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>سولف مع ملعب أرامكو</title>
 <meta name="claude:search" content="An iPhone mockup of a messenger chat where the visitor talks to Aramco Stadium and the stadium replies in a bold, funny Saudi-dialect voice. It has an iPhone frame, status bar, typing indicator, read ticks and a contact profile; the call, video, camera, mic, attach and back buttons open iOS-style joke alerts. Answers come from public facts about the stadium, and it playfully refuses to say when it opens.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,8 +31,9 @@ button{font:inherit;color:inherit}
 .sbar .ic{display:flex;gap:6px;align-items:center}
 .homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:light-dark(#000,#fff);z-index:9}
 @media (max-width:500px){
+  html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}
   body{display:block}
-  .device{height:100dvh;width:100%;aspect-ratio:auto;border-radius:0;padding:0;box-shadow:none}
+  .device{position:absolute;top:0;left:0;right:0;height:100dvh;width:100%;aspect-ratio:auto;border-radius:0;padding:0;box-shadow:none}
   .device::before,.island,.sbar,.homebar{display:none}
   .phone{border-radius:0}
 }
@@ -556,6 +557,26 @@ enqueue(async () => {
 if (window.claude && claude.use) claude.use('sample').then(s => { sampleFn = s; }).catch(() => {});
 }
 
+</script>
+<script>
+{
+const vv = window.visualViewport;
+const dev = document.querySelector('.device');
+const chatEl = document.getElementById('chat');
+const mq = window.matchMedia('(max-width:500px)');
+function fit() {
+  if (!vv || !mq.matches) { dev.style.height = ''; dev.style.transform = ''; return; }
+  dev.style.height = vv.height + 'px';
+  dev.style.transform = 'translateY(' + vv.offsetTop + 'px)';
+  chatEl.scrollTop = chatEl.scrollHeight;
+}
+if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
+if (mq.addEventListener) mq.addEventListener('change', fit);
+const inp = document.getElementById('input');
+inp.addEventListener('focus', () => { setTimeout(fit, 60); setTimeout(fit, 350); });
+inp.addEventListener('blur', () => { setTimeout(fit, 60); window.scrollTo(0, 0); });
+fit();
+}
 </script>
 </body>
 </html>
