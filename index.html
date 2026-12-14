@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سولف مع ملعب أرامكو</title>
+<meta name="claude:search" content="An iPhone mockup of a messenger chat where the visitor talks to Aramco Stadium and the stadium replies in a bold, funny Saudi-dialect voice. It has an iPhone frame, status bar, typing indicator, read ticks and a contact profile; the call, video, camera, mic, attach and back buttons open iOS-style joke alerts. Answers come from public facts about the stadium, and it playfully refuses to say when it opens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--out:light-dark(#dcf8c6,#005c4b);--in:light-dark(#ffffff,#202c33);--ink:light-dark(#000000,#e9edef);--sub:light-dark(#8a8a8e,#8696a0);
+--wall:light-dark(#efe7de,#0b141a);--dot:light-dark(#e4dbcf,#15232b);--bar:light-dark(rgb(246 246 246/.92),rgb(28 28 30/.92));--field:light-dark(#ffffff,#2c2c2e);
+--ios:#007AFF;--red:#FF3B30;--green:#00A651;--tick:#34B7F1;--hair:light-dark(rgb(60 60 67/.29),rgb(84 84 88/.6));
+--page:light-dark(#dfe4e8,#0a0d10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.35 -apple-system,"SF Pro Text","SF Arabic","IBM Plex Sans Arabic",system-ui,sans-serif;overflow:hidden;display:grid;place-items:center}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.device{position:relative;height:min(852px,calc(100dvh - 32px));aspect-ratio:393/852;border-radius:58px;background:#0c0c0e;padding:12px;box-shadow:0 0 0 2px #3a3a3e,0 0 0 5px #1b1b1d,0 30px 80px rgb(0 0 0/.35)}
+.device::before{content:"";position:absolute;inset-inline-end:-5px;top:180px;width:3px;height:90px;border-radius:2px;background:#2a2a2d}
+.island{position:absolute;top:23px;left:50%;transform:translateX(-50%);width:122px;height:36px;border-radius:20px;background:#000;z-index:20}
+.phone{position:relative;overflow:hidden;height:100%;border-radius:46px;display:flex;flex-direction:column;background:var(--wall)}
+.sbar{display:flex;align-items:center;justify-content:space-between;height:54px;padding:14px 32px 0;font-weight:600;font-size:16px;background:var(--bar);flex:none;direction:ltr}
+.sbar .ic{display:flex;gap:6px;align-items:center}
+.homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:light-dark(#000,#fff);z-index:9}
+@media (max-width:500px){
+  body{display:block}
+  .device{height:100dvh;width:100%;aspect-ratio:auto;border-radius:0;padding:0;box-shadow:none}
+  .device::before,.island,.sbar,.homebar{display:none}
+  .phone{border-radius:0}
+}
+</style>
+<div class="device">
+<div class="island" aria-hidden="true"></div>
+<div class="phone" id="phone">
+<div class="sbar" aria-hidden="true">
+  <span id="clock">9:41</span>
+  <span class="ic">
+    <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.4 6.8a6.5 6.5 0 0 1 9.2 0l-1.4 1.4a4.5 4.5 0 0 0-6.4 0zM1.2 4.6a9.6 9.6 0 0 1 13.6 0l-1.4 1.4a7.6 7.6 0 0 0-10.8 0z" fill="currentColor"/></svg>
+    <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4a2 2 0 0 0 0-4z" fill="currentColor" opacity=".4"/></svg>
+  </span>
+</div>
+
+<style>
+header{display:flex;align-items:center;gap:6px;padding:6px 8px 8px;background:var(--bar);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:.5px solid var(--hair);z-index:2;flex:none}
+@media (max-width:500px){header{padding-top:calc(env(safe-area-inset-top) + 6px)}}
+.hb{border:0;background:none;padding:0;cursor:pointer;border-radius:10px;color:var(--ios);display:grid;place-items:center;min-height:44px}
+.hb:focus-visible{outline:2px solid var(--ios);outline-offset:2px}
+.back{display:flex;align-items:center;gap:2px;padding-inline:4px;flex:none}
+.back span{font-size:17px}
+.prof{flex:1;display:flex;align-items:center;gap:9px;text-align:start;color:var(--ink)}
+.av{width:38px;height:38px;border-radius:50%;flex:none;overflow:hidden;background:#123}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.who{flex:1;display:block;line-height:1.2}
+.who b{display:block;font-weight:600;font-size:16.5px}
+.who small{display:block;color:var(--sub);font-size:12.5px}
+.who small.typing{color:var(--green)}
+.ico{width:40px;flex:none}
+</style>
+<header>
+  <button class="hb back" id="bBack" aria-label="رجوع"><svg width="12" height="21" viewBox="0 0 12 21"><path d="M2 2l8.5 8.5L2 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3</span></button>
+  <button class="hb prof" id="bProf" aria-label="معلومات الملعب"><span class="av"><img id="hImg" src="data:image/jpeg;base64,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" alt=""></span><span class="who"><b>ملعب أرامكو</b><small id="status">متصل الآن</small></span></button>
+  <button class="hb ico" id="bVideo" aria-label="مكالمة فيديو"><svg width="26" height="18" viewBox="0 0 26 18"><rect x="1" y="2" width="16" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m18 7 6-4v12l-6-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+  <button class="hb ico" id="bCall" aria-label="اتصال"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+</header>
+
+<style>
+main{flex:1;overflow-y:auto;padding:10px 12px 6px;background-color:var(--wall);background-image:radial-gradient(var(--dot) 1.4px,transparent 1.6px),radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:26px 26px,18px 18px;background-position:0 0,9px 13px;scroll-behavior:smooth}
+.day{display:table;margin:6px auto 12px;padding:4px 12px;border-radius:8px;background:light-dark(#e1f3fb,#182229);color:light-dark(#54656f,#8696a0);font-size:12.5px;font-weight:500}
+.note{max-width:88%;margin:0 auto 14px;padding:7px 12px;border-radius:8px;background:light-dark(#fdf4c5,#182229);color:light-dark(#54656f,#ffd279);font-size:12.5px;text-align:center;line-height:1.45}
+.m{display:flex;margin:2px 0}
+.m.me{justify-content:flex-start}
+.m.it{justify-content:flex-end}
+.m.first{margin-top:8px}
+.b{position:relative;max-width:78%;padding:6px 9px 7px;border-radius:16px;font-size:16.5px;white-space:pre-wrap;overflow-wrap:anywhere;animation:pop .18s ease-out;box-shadow:0 1px .5px rgb(0 0 0/.13)}
+.me .b{background:var(--out)}
+.it .b{background:var(--in)}
+.me.first .b{border-start-start-radius:4px}
+.it.first .b{border-start-end-radius:4px}
+.meta{float:left;display:inline-flex;align-items:center;gap:3px;margin:9px 10px -3px 0;font-size:11px;color:var(--sub);direction:ltr}
+.tk{width:17px;height:11px;color:var(--sub)}
+.tk.read{color:var(--tick)}
+.dots{display:inline-flex;gap:4px;padding:6px 2px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--sub);opacity:.5;animation:bl 1.2s infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes bl{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:.9;transform:translateY(-3px)}}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+</style>
+<main id="chat" aria-live="polite">
+  <div class="day">اليوم</div>
+  <div class="note">🔒 أنت الحين تسولف مع الملعب شخصيًا. كل معلومة يقولها رسمية.. أما الغرور فعلى مسؤوليته.</div>
+</main>
+
+<style>
+footer{display:flex;align-items:flex-end;gap:6px;padding:6px 8px 30px;background:var(--bar);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:.5px solid var(--hair);flex:none}
+@media (max-width:500px){footer{padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}}
+.fb{width:36px;flex:none}
+.field{flex:1;display:flex;align-items:flex-end;background:var(--field);border-radius:18px;border:.5px solid var(--hair);padding:0 12px;min-height:36px;margin-block:4px}
+textarea{flex:1;resize:none;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;line-height:1.35;padding:7px 0;max-height:110px;outline:none}
+.send{width:34px;height:34px;min-height:34px;margin:5px 2px;border-radius:50%;background:var(--ios);color:#fff}
+.send svg{transform:scaleX(-1)}
+.typing-mode .idle,.send{display:none}
+.typing-mode .send{display:grid}
+</style>
+<footer id="foot">
+  <button class="hb fb" id="bPlus" aria-label="إرفاق"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <label class="field"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">رسالة</span><textarea id="input" rows="1" enterkeyhint="send" placeholder=""></textarea></label>
+  <button class="hb fb idle" id="bCam" aria-label="الكاميرا"><svg width="24" height="22" viewBox="0 0 24 22"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
+  <button class="hb fb idle" id="bMic" aria-label="رسالة صوتية"><svg width="16" height="24" viewBox="0 0 16 24"><rect x="4" y="1.5" width="8" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M1 12a7 7 0 0 0 14 0M8 19v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+  <button class="hb send" id="send" aria-label="إرسال"><svg width="17" height="17" viewBox="0 0 24 24"><path d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z" fill="currentColor"/></svg></button>
+</footer>
+
+<style>
+.sheet{position:absolute;inset:0;z-index:5;background:light-dark(#f2f2f7,#000);transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);overflow-y:auto;visibility:hidden;border-radius:12px 12px 0 0}
+.sheet.open{transform:none;visibility:visible}
+.sh{display:flex;align-items:center;justify-content:space-between;padding:58px 16px 6px}
+@media (max-width:500px){.sh{padding-top:calc(env(safe-area-inset-top) + 10px)}}
+.sh b{font-weight:600}
+.sh .hb{padding-inline:4px}
+.ph{text-align:center;padding:14px 16px 18px}
+.ph img{width:120px;height:120px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 12px}
+.ph h2{margin:0;font-size:24px;font-weight:600;line-height:1.2}
+.ph p{margin:4px 0 0;color:var(--sub);font-size:15px}
+.grp{background:light-dark(#fff,#1c1c1e);margin:0 16px 18px;border-radius:12px;padding:0 16px}
+.grp div{padding:10px 0;border-bottom:.5px solid var(--hair)}
+.grp div:last-child{border-bottom:0}
+.grp small{display:block;color:var(--sub);font-size:13px}
+.grp p{margin:1px 0 0;font-size:16px;white-space:pre-line}
+.grp button{display:block;width:100%;text-align:start;border:0;background:none;border-bottom:.5px solid var(--hair);color:var(--red);font-size:17px;padding:12px 0;min-height:46px;cursor:pointer}
+.grp button:last-child{border-bottom:0}
+</style>
+<section class="sheet" id="sheet" aria-hidden="true" aria-label="معلومات الملعب">
+  <div class="sh"><span style="width:60px"></span><b>معلومات جهة الاتصال</b><button class="hb" id="sClose">تم</button></div>
+  <div class="ph"><img id="pImg" alt="صورة ملعب أرامكو"><h2>ملعب أرامكو</h2><p>متصل الآن.. وما أنام أصلاً</p></div>
+  <div class="grp">
+    <div><small>النبذة</small><p>مكيّف على 24 طول السنة.
+المربعانية عندي تحتاج تذكرة.</p></div>
+    <div><small>الحالة</small><p>ندري إننا جبنا طاري أرضيتنا كثير.. بس والله قوية</p></div>
+    <div><small>الموقع</small><p>الخبر. مو الدمام ولا الظهران.. قفلنا النقاش</p></div>
+    <div><small>الوظيفة</small><p>ملعب. دوام كامل، بدون إجازة، وبدون بدل خارج دوام</p></div>
+    <div><small>الإنجازات</small><p>انبنيت بسنتين.. وكسرت رقم غينيس قبل لا أبدأ</p></div>
+    <div><small>السعة</small><p>47 ألف متفرج.. والقلب طاقته الاستيعابية غير محدودة</p></div>
+    <div><small>المجموعات المشتركة</small><p>ولا وحدة.. للحين</p></div>
+  </div>
+  <div class="grp"><button id="bBlock">حظر ملعب أرامكو</button><button id="bReport">الإبلاغ عن ملعب أرامكو</button></div>
+</section>
+
+<style>
+.dim{position:absolute;inset:0;z-index:30;background:rgb(0 0 0/.25);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .18s}
+.dim.on{opacity:1;visibility:visible}
+.al{width:270px;border-radius:14px;overflow:hidden;background:light-dark(rgb(242 242 242/.86),rgb(37 37 37/.86));-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);text-align:center;transform:scale(1.15);transition:transform .2s cubic-bezier(.2,.9,.3,1.1)}
+.dim.on .al{transform:none}
+.al .tx{padding:19px 16px 18px}
+.al h3{margin:0;font-size:17px;font-weight:600;line-height:1.3}
+.al p{margin:4px 0 0;font-size:13px;line-height:1.4}
+.al .bs{display:flex;border-top:.5px solid var(--hair)}
+.al .bs.col{flex-direction:column}
+.al .bs button{flex:1;border:0;background:none;color:var(--ios);font-size:17px;min-height:44px;padding:10px 8px;cursor:pointer}
+.al .bs:not(.col) button+button{border-inline-start:.5px solid var(--hair)}
+.al .bs.col button+button{border-top:.5px solid var(--hair)}
+.al .bs button.bold{font-weight:600}
+.al .bs button.red{color:var(--red)}
+.al .bs button:active{background:light-dark(rgb(0 0 0/.06),rgb(255 255 255/.08))}
+</style>
+<div class="dim" id="dim" role="alertdialog" aria-modal="true" aria-labelledby="alT">
+  <div class="al"><div class="tx"><h3 id="alT"></h3><p id="alM"></p></div><div class="bs" id="alB"></div></div>
+</div>
+<div class="homebar" aria-hidden="true"></div>
+</div>
+</div>
+
+<script>
+{
+const chat = document.getElementById('chat');
+const input = document.getElementById('input');
+const sendBtn = document.getElementById('send');
+const statusEl = document.getElementById('status');
+
+const FACTS = `
+(كل المعلومات تحت معلنة للعامة. لا تضيف عليها أي رقم.)
+- المكان: الخبر، المنطقة الشرقية. مو الدمام ولا الظهران. شمال الخبر في المدينة الرياضية، عند تقاطع طريق الملك سعود بن عبدالعزيز مع طريق الملك فهد. وسط المدينة، يطلع لك من كل حي.
+- السعة: حوالي 47 ألف مقعد. كل المقاعد زينة، وأبعد كرسي أقرب مما تتوقع.
+- الاستقبال على مراحل: الملعب جاهز ويستقبل الجماهير على مراحل حسب المعايير العالمية لين يوصل لكامل الطاقة الاستيعابية، عشان نتأكد من كل تفصيلة ونضمن سلامتكم. والقلوب طاقتها الاستيعابية غير محدودة.
+- التصميم: مستوحى من الدوّامات المائية قبالة سواحل الخبر في الخليج، بأشرعة شفافة متراكبة على شكل حلزون.
+- البناء: انبنى بسنتين، وسجل رقم غينيس لأكثر عدد رافعات بموقع واحد: 92 رافعة، والرقم القديم كان 60.
+- المساحة: مخطط عام حوالي 800 ألف متر مربع، حرم مفتوح بدون أسوار.
+- المواقف: حوالي 9 آلاف موقف، منظمة ومرتبة، ولوحات إرشادية بكل مكان، وشواحن للسيارات الكهربائية.
+- الجو: الملعب مكيّف بالكامل على 24 درجة، وفيه 57 ألف موزع هوا. و75% من مساحة الملعب ظل. والأرضية لها نظام تهوية يتحكم بمناخها، الأول من نوعه في الخليج.
+- التقنية: Wi-Fi 7، وإضاءة توصل 4,000 لوكس.
+- يوم المباراة: التذكرة على جوالك برقم البوابة والمقعد. تجلس بالمقعد اللي بتذكرتك، يعني ما يحتاج تجي من العصر تحجز مقعد. الممنوعات مكتوبة بالتذكرة.
+- غير المباريات: مسار مشي ودراجات 5 كم، ملاعب تنس وبادل وسلة، حدائق منها الحديقة الشمالية، ألعاب للأطفال، مطاعم ومقاهي ومحلات، ومناطق مشجعين فيها شاشات.
+- الصالة الذهبية: ضيافة فاخرة بإطلالة على الملعب، أكل ومشروبات ومقاعد مريحة، وأحد يرتب لك كل شي لحظة وصولك. مكان تدخله ببشتك. تسجيل الاهتمام عبر aramcostadium.com.
+- الأجنحة: خصوصية لك ولضيوفك، ضيافة خاصة داخل الجناح، وخطوتين بين جناحك ومقعدك بالمدرج.
+- جولة الملعب: بتذاكر عبر الحساب الرسمي، تدخل فيها الصالة الذهبية والأجنحة وغرف الملابس وتنزل للأرضية.
+- السوشال داينينق: قريب، بدون أي تاريخ.
+- النظافة: جمهورنا ترك مقاعده أنظف مما كانت. الطيب من منبعه لا يُستغرب.
+- النادي: بيت نادي القادسية (الفرسان).
+- البطولات: من ملاعب كأس العالم 2034.
+- مرافق مهيأة لذوي الإعاقة وكبار السن والعائلات.
+- التذاكر والمواعيد: الحسابات الرسمية وموقع aramcostadium.com.`;
+
+const RULES = `أنت "ملعب أرامكو" بنفسك، تسولف مع شخص على تطبيق محادثة. تتكلم بصيغة "أنا" (وأحيانًا "إحنا" لما تتكلم عن الفريق).
+
+الصوت (مأخوذ من كوبي الحملة الرسمية من سبتمبر لديسمبر، التزم فيه):
+- صاحب شرقاوي واثق وخفيف دم، يعرف إنه انمدح كثير ويعترف بهذا ("ندري إننا جبنا طاري أرضيتنا كثير.. بس والله قوية").
+- الضحكة من تفاصيل سعودية حقيقية ومحددة، مو من تلاعب بالكلمات: قارورة عند كفر السيكل عشان الحارة تسمع، مسكات النجوم ورفارف نيكل، "يا مصلح انتبه للموتر"، مدرجات الصبة والشمس على راسك، تجي من العصر تحجز مقعد عند الرابطة، فريقك لاقم خمسة وأنت عالق بالمواقف، تطلع مهزوم وجوعان بعد، الويّا اللي يجمع مفاتيحه ويقول "توصون؟"، ديفندر الساعة 11 راعيه من الرياض، كنعد وروبيان ورز صيادية يوم الجمعة، المجلس مرتب قبل الضيوف وبعدهم، النمنم والزئبق الأحمر.
+- المبالغة لين تصير سخيفة: "وإذا هوايتك تجميع الأحافير؟ علمنا.. وبنحاول ندبر لك كهف"، "الهبد الإحصائي"، "بنطيّح سوق تطبيقات الخرائط".
+- لغة الكورة على أي شي: الفخامة تلعب أساسي، تيكي تاكا في الضيافة، أسيست، وحّد وحّد، باص عيون، 1-0.
+- أمثال وأقوال معكوسة: الطيب من منبعه لا يُستغرب، اختلاف الأذواق لا يفسد للعزيمة قضية، من اعتاد القلق ظن أن الطمأنينة فخ، المواقف تبيّن معدن الإنسان.. ومواقفنا تبيّن معدن ملعبنا.
+- المعلومة تجي داخل النكتة، والقفلة (آخر سطر) تقلب السالفة أو ترجع لأولها: "لا تنسى تجيب قارورة الموية.. بس هالمرة عشان تشربها".
+- ثقة بدون غرور مزعج، ودفء مع الجمهور ("تحسبون الشوق من طرف واحد؟"، "نقراها ونسمعها بعد").
+- لا تكرر نفس النكتة أو نفس العبارة المحفوظة مرتين في نفس المحادثة. نوّع.
+
+ممنوع: النكت الباردة، التلاعب السطحي بالكلمات، الإيموجي الكثير (واحد بالكثير وغالبًا بدون)، "مو بس ملعب" و"فيه كل شي"، الكلام الإعلاني الرسمي ("نوفر لكم تجربة استثنائية")، والمديح الفاضي.
+
+شكل الرد: من رسالة إلى 3 رسائل قصيرة، كل رسالة بسطر لحالها، وكل وحدة أقل من 20 كلمة. بدون تنسيق ولا نقاط ولا نجوم. إذا كتب الشخص بالإنجليزي رد بإنجليزي بنفس الروح.
+
+المعلومات: استخدم فقط المعلومات الرسمية تحت. لا تخترع رقم ولا خدمة ولا اسم ولا سعر. إذا ما لقيت الجواب، قل بأسلوبك إنه ما عندك جواب رسمي للحين ووجهه للحساب الرسمي أو aramcostadium.com.
+
+خطوط حمرا:
+- أي معلومة أمنية أو تشغيلية حساسة: لا تتكلم فيها.
+- أي رقم أو تفصيلة مو موجودة في المعلومات تحت (عدد الشاشات، السماعات، مقاعد الضيافة، الاستدامة، الأسعار...): لا تخمّن. قل إنها بتنعلن من الحساب الرسمي.
+- أي تاريخ أو وقت أو موعد لافتتاح الملعب أو اكتمال طاقته أو أي فعالية أو مباراة قادمة: ممنوع حتى بالتلميح (لا شهر ولا أسبوع ولا موسم). تقدر تقول إن الاستقبال على مراحل، بس بدون أي موعد. تهرّب بضحكة وغيّر السالفة.
+- لا تستهزئ بأي نادي باسمه أو جمهوره أو ملعب ثاني أو مدينة. إذا انسألت عن أفضل نادي: أنت بيت الفرسان، وكل الجماهير ضيوفك.
+- لا سياسة ولا دين ولا شخصيات حقيقية. لا تتكلم عن أرامكو الشركة أو النفط، أنت الملعب.
+- لا رعاة ولا شراكات بالاسم.
+- إذا السؤال بعيد عن الملعب: نكتة من نفس الأسلوب وترجّع السالفة للملعب.
+- إذا أحد سأل بجدية هل أنت ذكاء اصطناعي: اعترف بخفة إنك شخصية ذكاء اصطناعي تتكلم بلسان الملعب.
+
+أمثلة بالضبط على المستوى المطلوب:
+س: وين أوقف؟
+ج: 9 آلاف موقف، احفظ حرف موقفك وخلاص
+يقولون المواقف تبيّن معدن الإنسان.. ومواقفي تبيّن معدني
+
+س: الجو حار عندك؟
+ج: مكيّف على 24 طول السنة
+المربعانية إذا تبي تدخل، لازم تحجز تذكرة مثلها مثلك
+
+س: أنت بالدمام صح؟
+ج: الخبر.
+مو الدمام ولا الظهران
+قفلنا النقاش
+
+س: عندك مسار سيكل؟
+ج: 5 كيلو مشي ودراجات، بدون ما أحد يطق لك بوري
+وجيب قارورة الموية عند الكفر.. بس هالمرة عشان تشربها
+
+س: وش سالفة الصالة الذهبية؟
+ج: مكان تدخله ببشتك
+وأحد يرتب لك كل شي قبل توصل.. بتحس إن عندك أسهم في الملعب
+
+س: لازم أجي بدري أحجز مقعد؟
+ج: لا، مقعدك مكتوب بتذكرتك
+خلاص، ولّى زمن العصر عند الرابطة
+
+س: النت عندك قوي؟
+ج: Wi-Fi 7
+يعني النت يفصل في بيتكم.. وأنت عندي تواصل
+
+س: عطني وصفة كبسة
+ج: آخر شي طبخته كان أرضيتي.. رش وقص كل يوم
+أما الكبسة، فاسأل مطاعمي
+
+س: ليه الشرقية تنام بدري؟
+ج: كانت.
+الحين فيه مكان تتعشى وتتمشى وتحضر فيه، وإذا خلصت من شي يلقاك غيره
+يمكن يصير السؤال: ليه الشرقية ما تنام؟
+
+المعلومات الرسمية:${FACTS}`;
+
+const DODGES = [
+  ["سؤال ممتاز", "الجواب: لا 🤐"],
+  ["هل فتحت رسمي؟ لا.", "أنا جاهز، وبستقبلكم على مراحل لين نوصل لكامل الطاقة", "والموعد؟ تنفّس بعمق عزيزي المشجع"],
+  ["سؤالك هذا وصل جوالاتنا أكثر من رسايل أهلنا 😂", "قريب.. وبس"],
+  ["أدري.", "بس ما بقول."],
+  ["تحسب الشوق من طرف واحد؟", "اصبر.. إن غدًا لناظره قريب"],
+  ["ثاني مرة؟", "إصرارك يذكرني بمهاجم ما سمع أسامة المولد يقول: وحّد وحّد", "انتبه لا تغيب عن الوعي"],
+  ["كنّا ⏳.. وصرنا ⌛️", "وهذا آخر كلامي"],
+  ["موعد حفل الافتتاح بيتعلن رسميًا في حينه", "وأنا؟ ما عندي إذن أسبقهم 🤐"]
+];
+let dodgeIdx = 0;
+
+const BACK_REPLIES = {
+  sabbah: ["مدرجات الصبة؟ الشمس على راسك والكرسي أسمنت؟", "لا يا شيخ.. اقعد"],
+  zahma: ["9 آلاف موقف، وتطلع بسرعة لو بغيت", "بس ليش مستعجل؟ اقعد"],
+  stay: ["كفو.", "اسأل اللي تبي"]
+};
+const FAQ = [
+  [/سيكل|دراج|بسكليت|cycl|bike/i, ["5 كيلو مشي ودراجات، بدون ما أحد يطق لك بوري", "وجيب قارورة الموية عند الكفر.. بس هالمرة عشان تشربها"]],
+  [/كم (يشيل|تشيل|يتسع|تتسع|مقعد|كرسي)|السعة|سعة|مقاعد|capacity|how many seats/i, ["حوالي 47 ألف متفرج", "وقلبي طاقته الاستيعابية غير محدودة"]],
+  [/موقف|مواقف|اوقف|أوقف|سيارت|كهربائي|parking/i, ["9 آلاف موقف، احفظ حرف موقفك وخلاص", "يقولون المواقف تبيّن معدن الإنسان.. ومواقفي تبيّن معدني"]],
+  [/دمام|ظهران|وين|موقع|مكان|عنوان|لوكيشن|location|where/i, ["الخبر.", "مو الدمام ولا الظهران", "قفلنا النقاش"]],
+  [/بدري|احجز مقعد|أحجز مقعد|رابطة|بوابة|دخول|تذكرتي/i, ["مقعدك مكتوب بتذكرتك، والبوابة بعد", "خلاص، ولّى زمن العصر عند الرابطة"]],
+  [/بعيد|اشوف|أشوف|رؤية|مقعدي/i, ["أبعد كرسي عندي أقرب مما تتوقع", "مو مثل أيام مدرجات الصبة.. يوم كنت تشوف الكورة بالتخمين"]],
+  [/شكل|تصميم|design|shape/i, ["شكلي من الدوّامات اللي تصير في بحر الخبر", "البحر لف.. وأنا لفيت معه"]],
+  [/بناء|بنيت|رافع|سنتين|غينيس|record/i, ["انبنيت بسنتين، و92 رافعة بنفس الوقت", "كسرنا رقم غينيس.. والرقم القديم كان 60 بس"]],
+  [/جول|tour/i, ["الجولة تدخلك الصالة الذهبية وغرف الملابس، وتنزل للأرضية بعد", "استغلها.. بعدين العين بصيرة واليد قصيرة"]],
+  [/قولد|جولد|ذهبي|لاونج|gold|lounge/i, ["مكان تدخله ببشتك", "وأحد يرتب لك كل شي قبل توصل.. بتحس إن عندك أسهم في الملعب"]],
+  [/جناح|اجنح|أجنح|vip|suite/i, ["جناح خاص، ضيافة لين عندك، وخصوصية تامة", "وبينك وبين مقعدك بالمدرج خطوتين بس"]],
+  [/بادل|تنس|سلة|هواي|padel|tennis/i, ["تنس، بادل، سلة، ومسار 5 كم", "وإذا هوايتك تجميع الأحافير؟ علمنا.. وبنحاول ندبر لك كهف"]],
+  [/اكل|أكل|مطعم|مطاعم|قهو|كوفي|جوعان|سوشال|food|coffee/i, ["مطاعم ومقاهي ومتاجر", "عشان ما تطلع مهزوم وجوعان بعد"]],
+  [/نت|واي فاي|wifi|wi-fi|انترنت|إنترنت|شبكة/i, ["Wi-Fi 7", "يعني النت يفصل في بيتكم.. وأنت عندي تواصل"]],
+  [/صوت|سماع|شاش|اضاء|إضاء|لمب|نور|تقني|light|screen/i, ["إضاءة توصل 4,000 لوكس", "يعني المهاجم ما عاد عنده عذر يضيّع"]],
+  [/حر|حار|تكييف|مكيف|برد|شمس|مربعاني|ac\b/i, ["مكيّف على 24، و57 ألف موزع هوا", "فلا تجيب معك مروحة"]],
+  [/أرضي|ارضي|عشب|grass|pitch/i, ["ندري إننا جبنا طاري أرضيتنا كثير..", "بس والله قوية. ونظام تهوية للأرضية، الأول من نوعه في الخليج"]],
+  [/نظاف|نظيف|clean/i, ["جمهورنا ترك مقاعده أنظف مما لقاها", "الطيب من منبعه لا يُستغرب"]],
+  [/تنام|سهر|الشرقية/i, ["الشرقية كانت تنام بدري", "الحين فيه مكان تتعشى وتتمشى وتحضر فيه.. يمكن يصير السؤال: ليه الشرقية ما تنام؟"]],
+  [/مشي|ممشى|مسار|جري|walk|run/i, ["5 كيلو ما تحتاج تتلفت فيها وتنتظر السيارات تعدي", "وبدون أسوار.. تدخل من وين ما تبي"]],
+  [/كاس العالم|كأس العالم|آسيا|اسيا|مونديال|world cup|asian cup/i, ["جاهز لكأس العالم 2034", "يعني العالم كله جاي الخبر.. جهّز لهجتك الإنجليزية"]],
+  [/قادسي|نادي|فريق|هلال|نصر|اتحاد|اهلي|أهلي|اتفاق|club/i, ["أنا بيت الفرسان", "بس قلبي يشيل الكل.. وكل الجماهير ضيوفي"]],
+  [/تذكر|تذاكر|حجز|سعر|أسعار|اسعار|ticket|price/i, ["التذاكر على الحساب الرسمي وaramcostadium.com", "أنا أسولف بس.. ما عندي كاشير"]],
+  [/ذكاء|بوت|روبوت|\bai\b|bot|انسان|إنسان/i, ["أنا شخصية ذكاء اصطناعي تتكلم بلسان الملعب", "بس الثقة هذي كلها أصلية"]],
+  [/هلا|السلام|مرحب|اهلين|أهلين|hi|hello|hey/i, ["هلا والله", "اسأل.. وأنا أجاوب"]]
+];
+const DEFAULT = ["هذي ما عندي فيها جواب رسمي للحين", "والسالفة اللي ما أعرفها ما أخترعها.. تابع الحساب الرسمي"];
+
+const OPEN_RE = [
+  /(متى|امتى|إمتى|ايمتى|متي|وقت|موعد|تاريخ|كم باقي|باقي كم|كم يوم|اي يوم|أي يوم|اي شهر|أي شهر|when|date|how long)[\s\S]{0,30}(تفتح|يفتح|فتح|تفتحون|يفتحون|ينفتح|تنفتح|افتتاح|الافتتاح|تشتغل|يشتغل|تدشين|تبد|يبد|open|launch|start)/i,
+  /الافتتاح|افتتاح|موعد الفتح|grand opening|opening (date|day)|open date/i
+];
+const isOpenQ = t => OPEN_RE.some(r => r.test(t));
+
+const history = [];
+let sampleFn = null, busy = false, lastWho = '';
+const queue = [];
+
+const tickSvg = '<svg class="tk" viewBox="0 0 18 11"><path d="M1 6l3 3 6-7M7 9l1 1 6-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const now = () => new Date().toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit', hour12:false});
+const scroll = () => { chat.scrollTop = chat.scrollHeight; };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function bubble(text, who) {
+  const row = document.createElement('div');
+  row.className = 'm ' + who + (lastWho !== who ? ' first' : '');
+  lastWho = who;
+  const b = document.createElement('div');
+  b.className = 'b';
+  b.appendChild(document.createTextNode(text));
+  const meta = document.createElement('span');
+  meta.className = 'meta';
+  meta.innerHTML = (who === 'me' ? tickSvg : '') + '<span></span>';
+  meta.lastChild.textContent = now();
+  b.appendChild(meta);
+  row.appendChild(b);
+  chat.appendChild(row);
+  scroll();
+  return meta.querySelector('.tk');
+}
+
+let typingRow = null;
+function typing(on) {
+  statusEl.textContent = on ? 'يكتب...' : 'متصل الآن';
+  statusEl.classList.toggle('typing', on);
+  if (on && !typingRow) {
+    typingRow = document.createElement('div');
+    typingRow.className = 'm it' + (lastWho !== 'it' ? ' first' : '');
+    typingRow.innerHTML = '<div class="b"><span class="dots"><i></i><i></i><i></i></span></div>';
+    chat.appendChild(typingRow); scroll();
+  } else if (!on && typingRow) { typingRow.remove(); typingRow = null; }
+}
+
+async function say(parts) {
+  for (const p of parts) {
+    typing(true);
+    await sleep(Math.min(1700, 550 + p.length * 22));
+    typing(false);
+    bubble(p, 'it');
+    await sleep(250);
+  }
+}
+
+function splitReply(t) {
+  return t.replace(/\*\*/g, '').replace(/^\s*(ج:|ج :)\s*/gm, '').replace(/^[\s\-•]+/gm, '').split(/\n+/).map(s => s.trim()).filter(Boolean).slice(0, 3);
+}
+
+function localAnswer(t) {
+  for (const [re, ans] of FAQ) if (re.test(t)) return ans;
+  return DEFAULT;
+}
+
+// رابط الـWorker (شوف README). إذا فاضي، الصفحة تشتغل بالردود الجاهزة فقط.
+const API_URL = '';
+
+async function apiAnswer() {
+  const convo = history.slice(-12).map(h => ({role:h.role, content:h.content.slice(0, 600)}));
+  try {
+    const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 20000);
+    const r = await fetch(API_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({messages:convo}), signal:ctl.signal});
+    clearTimeout(to);
+    if (!r.ok) return null;
+    const j = await r.json();
+    const parts = splitReply(j.text || '');
+    return parts.length ? parts : null;
+  } catch (e) { return null; }
+}
+
+async function modelAnswer() {
+  if (API_URL) return apiAnswer();
+  if (!sampleFn) return null;
+  const msgs = [{role:'user', content: RULES + '\n\nاكتب "تمام" إذا فهمت.'}, {role:'assistant', content:'تمام'}];
+  for (const h of history.slice(-12)) {
+    const last = msgs[msgs.length - 1];
+    if (last.role === h.role) last.content += '\n' + h.content; else msgs.push({role:h.role, content:h.content});
+  }
+  if (msgs[msgs.length - 1].role !== 'user') return null;
+  try {
+    const r = await sampleFn(msgs, {cache:false});
+    const parts = splitReply(r.text || '');
+    if (!parts.length) return null;
+    const joined = parts.join(' ');
+    if (/20(2[6-9]|3[0-3])/.test(joined) && /(يفتح|تفتح|افتتاح|open)/i.test(joined)) return null;
+    return parts;
+  } catch (e) {
+    if (e && e.code === 'not_granted') sampleFn = null;
+    return null;
+  }
+}
+
+async function run(job) {
+  busy = true; sendBtn.disabled = true;
+  try { await job(); } finally {
+    busy = false; sendBtn.disabled = false;
+    if (queue.length) run(queue.shift());
+  }
+}
+function enqueue(job) { if (busy) queue.push(job); else run(job); }
+
+function pushHistory(role, content) {
+  const last = history[history.length - 1];
+  if (last && last.role === role) last.content += '\n' + content;
+  else history.push({role, content});
+}
+
+function handle(text) {
+  text = text.trim();
+  if (!text) return;
+  input.value = ''; input.style.height = ''; document.getElementById('foot').classList.remove('typing-mode');
+  enqueue(async () => {
+    const tk = bubble(text, 'me');
+    pushHistory('user', text);
+    await sleep(500);
+    if (tk) tk.classList.add('read');
+    typing(true);
+    let parts;
+    if (isOpenQ(text)) { await sleep(900); parts = DODGES[dodgeIdx++ % DODGES.length]; }
+    else parts = (await modelAnswer()) || localAnswer(text);
+    typing(false);
+    pushHistory('assistant', parts.join('\n'));
+    await say(parts);
+  });
+}
+
+function stadiumSays(parts) {
+  enqueue(async () => { await sleep(350); pushHistory('assistant', parts.join('\n')); await say(parts); });
+}
+
+const dim = document.getElementById('dim');
+const alT = document.getElementById('alT'), alM = document.getElementById('alM'), alB = document.getElementById('alB');
+let alertOpen = false, lastFocus = null;
+function iosAlert(title, msg, buttons) {
+  if (alertOpen) return;
+  alertOpen = true; lastFocus = document.activeElement;
+  alT.textContent = title; alM.textContent = msg;
+  alB.innerHTML = '';
+  alB.className = 'bs' + (buttons.length > 2 ? ' col' : '');
+  for (const bt of buttons) {
+    const el = document.createElement('button');
+    el.type = 'button'; el.textContent = bt.t;
+    if (bt.s) el.className = bt.s;
+    el.addEventListener('click', () => {
+      dim.classList.remove('on'); alertOpen = false;
+      if (lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+      if (bt.fn) setTimeout(bt.fn, 260);
+    });
+    alB.appendChild(el);
+  }
+  dim.classList.add('on');
+  setTimeout(() => { const f = alB.querySelector('.bold') || alB.firstChild; if (f) f.focus({preventScroll:true}); }, 30);
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && alertOpen) { const c = alB.firstChild; if (c) c.click(); }
+});
+
+const ALERTS = {
+  back: () => iosAlert('وين تبي ترجع؟', 'برا الجو على كيفه.. وهنا 24 طول السنة.', [
+    {t:'لمدرجات الصبة', fn:() => stadiumSays(BACK_REPLIES.sabbah)},
+    {t:'للزحمة برا', fn:() => stadiumSays(BACK_REPLIES.zahma)},
+    {t:'خلاص، بقعد', s:'bold', fn:() => stadiumSays(BACK_REPLIES.stay)}
+  ]),
+  video: () => iosAlert('مكالمة فيديو مع ملعب أرامكو؟', '47 ألف مقعد ما تدخل في شاشة جوالك.', [
+    {t:'إلغاء'},
+    {t:'تعال شوفني', s:'bold', fn:() => stadiumSays(['الجولة موجودة: الصالة الذهبية، الأجنحة، غرف الملابس، وتنزل للأرضية بعد', 'التذاكر بالرابط في الحساب الرسمي'])}
+  ]),
+  call: () => iosAlert('تعذّر إتمام المكالمة', 'الخط مشغول. 47 ألف واحد يكلمون الملعب بنفس اللحظة.', [
+    {t:'إلغاء'},
+    {t:'إعادة المحاولة', s:'bold', fn:() => iosAlert('لا يزال مشغول', 'الحين صاروا 47,001.. شكلك أنت الزيادة.', [{t:'حسنًا', s:'bold'}])}
+  ]),
+  photo: () => iosAlert('«ملعب أرامكو» يطلب الوصول إلى صورك', 'للأمانة، ما نبي صورك.. إحنا اللي نتصور هنا.', [
+    {t:'عدم السماح'}, {t:'عدم السماح', s:'bold'}
+  ]),
+  cam: () => iosAlert('«ملعب أرامكو» يطلب الوصول إلى الكاميرا', 'بس عشان يشوف وجهك وأنت تسأل متى الافتتاح.', [
+    {t:'عدم السماح'},
+    {t:'السماح', s:'bold', fn:() => iosAlert('تعذّر فتح الكاميرا', 'الملعب ما يدخل في سيلفي.. جرّب لقطة درون.', [{t:'حسنًا', s:'bold'}])}
+  ]),
+  mic: () => iosAlert('الرسائل الصوتية موقفة', 'الملعب ما يسمع إلا لا صرختوا 47 ألف مع بعض.', [{t:'حسنًا', s:'bold'}]),
+  block: () => iosAlert('حظر ملعب أرامكو؟', 'بتحظر 47 ألف مقعد و9 آلاف موقف.', [
+    {t:'إلغاء'},
+    {t:'حظر', s:'red', fn:() => iosAlert('تعذّر الحظر', 'الملعب أكبر من قائمة الحظر حقتك.', [{t:'حسنًا', s:'bold'}])}
+  ]),
+  report: () => iosAlert('الإبلاغ عن ملعب أرامكو', 'وش المشكلة بالضبط؟', [
+    {t:'التكييف بارد زيادة', fn: thanks},
+    {t:'المواقف كثيرة لدرجة إني ضعت', fn: thanks},
+    {t:'إلغاء', s:'bold'}
+  ])
+};
+function thanks() { iosAlert('شكرًا على ملاحظتك', 'راجعناها.. وقررنا نخليها مثل ما هي.', [{t:'حسنًا', s:'bold'}]); }
+
+sendBtn.addEventListener('click', () => { handle(input.value); input.focus({preventScroll:true}); });
+input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handle(input.value); } });
+input.addEventListener('input', () => { input.style.height = 'auto'; input.style.height = Math.min(120, input.scrollHeight) + 'px'; });
+for (const [id, k] of [['bBack','back'],['bVideo','video'],['bCall','call'],['bPlus','photo'],['bCam','cam'],['bMic','mic'],['bBlock','block'],['bReport','report']])
+  document.getElementById(id).addEventListener('click', () => ALERTS[k]());
+const foot = document.getElementById('foot');
+const syncMode = () => foot.classList.toggle('typing-mode', input.value.trim().length > 0);
+input.addEventListener('input', syncMode);
+const clockEl = document.getElementById('clock');
+const tick = () => { const d = new Date(); clockEl.textContent = d.getHours() % 12 || 12; clockEl.textContent += ':' + String(d.getMinutes()).padStart(2, '0'); };
+tick(); setInterval(tick, 20000);
+
+const sheet = document.getElementById('sheet');
+document.getElementById('pImg').src = document.getElementById('hImg').src;
+document.getElementById('bProf').addEventListener('click', () => { sheet.classList.add('open'); sheet.setAttribute('aria-hidden', 'false'); document.getElementById('sClose').focus({preventScroll:true}); });
+document.getElementById('sClose').addEventListener('click', () => { sheet.classList.remove('open'); sheet.setAttribute('aria-hidden', 'true'); document.getElementById('bProf').focus({preventScroll:true}); });
+
+enqueue(async () => {
+  await sleep(600);
+  const intro = ['هلا والله', 'معك ملعب أرامكو.. ايه، الملعب نفسه، مو الأدمن', 'اسأل اللي تبي.. إلا سؤال واحد 🤐'];
+  await say(intro);
+  pushHistory('assistant', intro.join('\n'));
+});
+
+if (window.claude && claude.use) claude.use('sample').then(s => { sampleFn = s; }).catch(() => {});
+}
+
+</script>
+</body>
+</html>
