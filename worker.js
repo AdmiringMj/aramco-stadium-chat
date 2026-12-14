@@ -43,13 +43,13 @@ export default {
         'anthropic-version': '2023-06-01',
         'content-type': 'application/json'
       },
-      body: JSON.stringify({ model: MODEL, max_tokens: 300, system: SYSTEM, messages: msgs })
+      body: JSON.stringify({ model: MODEL, max_tokens: 1500, system: SYSTEM, messages: msgs })
     });
     if (!r.ok) { let d = ''; try { d = (await r.json()).error?.type || ''; } catch {} return json({ error: 'upstream', status: r.status, type: d }, 502, cors); }
     const data = await r.json();
     let text = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
     if (YEAR_RE.test(text) && OPEN_RE.test(text)) text = 'قريب.\nوبس 🤐';
-    return json({ text }, 200, cors);
+    return json(text ? { text } : { text, stop: data.stop_reason, types: (data.content || []).map(b => b.type) }, 200, cors);
   }
 };
 
