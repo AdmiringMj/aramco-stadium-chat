@@ -11,7 +11,7 @@ const YEAR_RE = /20(2[6-9]|3[0-3])/;
 
 export default {
   async fetch(req, env) {
-    const origin = env.ALLOWED_ORIGIN || '*';
+    const origin = env.ALLOWED_ORIGIN || 'https://aramco-stadium-chat.pages.dev';
     const cors = {
       'Access-Control-Allow-Origin': origin,
       'Access-Control-Allow-Methods': 'POST, OPTIONS',
