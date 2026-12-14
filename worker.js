@@ -45,7 +45,7 @@ export default {
       },
       body: JSON.stringify({ model: MODEL, max_tokens: 300, system: SYSTEM, messages: msgs })
     });
-    if (!r.ok) return json({ error: 'upstream' }, 502, cors);
+    if (!r.ok) { let d = ''; try { d = (await r.json()).error?.type || ''; } catch {} return json({ error: 'upstream', status: r.status, type: d }, 502, cors); }
     const data = await r.json();
     let text = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
     if (YEAR_RE.test(text) && OPEN_RE.test(text)) text = 'قريب.\nوبس 🤐';
