@@ -39,7 +39,7 @@ export default {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: {
-        'x-api-key': env.ANTHROPIC_API_KEY,
+        'Authorization': 'Bearer ' + (env.ANTHROPIC_API_KEY || '').trim(),
         'anthropic-version': '2023-06-01',
         'content-type': 'application/json'
       },
