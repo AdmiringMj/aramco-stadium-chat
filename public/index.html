@@ -495,7 +495,8 @@ function paintBoard(){
 async function refreshBoard(){if(!ONLINE){paintBoard();return;}const r=await api('board');if(r.board){BOARD=r;paintBoard();}}
 async function refreshLive(){
   if(!ONLINE)return;const r=await api('live');if(r.error)return;
-  BOARD.winner=r.winner;BOARD.status=r.status;
+  const changed=JSON.stringify(BOARD.winner)!==JSON.stringify(r.winner)||BOARD.status!==r.status;
+  BOARD.winner=r.winner;BOARD.status=r.status;if(changed&&$('#sBoard').classList.contains('on'))paintBoard();
   const live=r.status==='live'&&r.winner;
   $('#liveBadge').classList.toggle('on',!!live&&MODE!=='live');$('#liveBadge span').textContent=live?`مباشر: ${r.winner.name} يتحكّم بالإضاءة`:'';
   $('#liveCap').textContent=live?`يتحكّم الآن: ${r.winner.name}`:'';
@@ -545,15 +546,15 @@ $('#aOpen').addEventListener('click',()=>adminAct('open'));$('#aReset').addEvent
 async function boot(){
   ONLINE=await detect();
   if(MODE==='admin'){setOriginal(true);show('sAdmin');$('#barT').textContent='إدارة المسابقة';$('#pips').hidden=true;if(AK)adminLogin(AK);
-    setInterval(()=>{if(AK)adminRefresh();refreshLive();},3000);refreshLive();return;}
-  if(MODE==='live'){document.body.classList.add('hideui','livemode');setOriginal(true);setInterval(refreshLive,1000);refreshLive();return;}
+    setInterval(()=>{if(document.hidden)return;if(AK)adminRefresh();refreshLive();},5000);refreshLive();return;}
+  if(MODE==='live'){document.body.classList.add('hideui','livemode');setOriginal(true);setInterval(refreshLive,2000);refreshLive();return;}
   if(G.phase==='play'&&(G.sid||!ONLINE)){setPlay();L.lit=L.litT;renderLevel();show('sPlay');}
   else if(G.phase==='name'){setOriginal(true);$('#myTime').textContent=fmtMs(G.ms||G.end-G.start);$('#nm').value=G.name||'';show('sName');}
   else if(G.phase==='board'){setOriginal(true);openBoard();}
   else if(G.phase==='control'){openControl();}
   else{setOriginal(true);show('sIntro');if(G.lv>0&&G.lv<7)$('#bStart').textContent=`كمّل من اللغز ${ar(G.lv+1)}`;}
   pips();
-  setInterval(()=>{if(G.phase==='board'||$('#sBoard').classList.contains('on'))refreshBoard();refreshLive();},4000);refreshLive();
+  setInterval(()=>{if(document.hidden)return;const onB=$('#sBoard').classList.contains('on'),onC=$('#sControl').classList.contains('on');if(onB)refreshBoard();if(onB||onC||$('#sIntro').classList.contains('on'))refreshLive();},6000);refreshLive();
 }
 if(!gl){$('#load').textContent='المتصفح ما يدعم عرض الملعب (WebGL).';}
 else{

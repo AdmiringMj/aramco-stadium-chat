@@ -1,16 +1,19 @@
-# ولّع الملعب — موقع المسابقة
+# ولّع الملعب — تحدّي إضاءة ملعب أرامكو
 
-## النشر
-يحتاج دوال Netlify (لوحة النتائج والتحكم)، فانشره بإحدى الطريقتين:
-- **Netlify CLI:** من داخل هذا المجلد: `npm install` ثم `npx netlify deploy --prod`
-- **GitHub:** ارفع المجلد كمستودع واربطه بموقع Netlify.
+موقع مسابقة: ٧ ألغاز، لوحة نتائج، والفائز يتحكّم بإضاءة واجهة الملعب مباشرة.
 
-بعد النشر: Site configuration › Environment variables › أضف `ADMIN_KEY` بكلمة سر قوية، وبعدين أعد النشر.
+## يشتغل على Cloudflare Pages (مجاني)
+- الصفحة: `public/`
+- السيرفر: `functions/api/[[path]].js` (Pages Functions + قاعدة D1)
+
+### إعدادات مشروع Pages
+- Build command: فاضي
+- Build output directory: `public`
+- Bindings: قاعدة D1 باسم المتغير `DB`
+- Variables: `ADMIN_KEY` (مفتاح الإدارة) و `CHALLENGE_ANSWERS` (الأجوبة) — ما تنحط في الكود أبداً
 
 ## الروابط
 - اللعبة: الرابط الرئيسي
-- الإدارة (إعلان الفائز): `/#admin`
+- الإدارة: `/#admin`
 - شاشة العرض المباشر: `/#live`
-- بيانات التصميم المباشر لفريق الإضاءة (JSON): `/api/live`
-
-الأجوبة ومفتاح الإدارة محفوظة في متغيرات البيئة على Netlify (CHALLENGE_ANSWERS و ADMIN_KEY)، مو في الكود.
+- تصميم الفائز الحالي لفريق الإضاءة (JSON): `/api/live`
