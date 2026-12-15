@@ -352,7 +352,7 @@ function tex(img,unit,nearest){const t=gl.createTexture();gl.activeTexture(gl.TE
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
   const f=nearest?gl.NEAREST:gl.LINEAR;gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,f);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);}
-const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src;});
+const loadImg=(src,n=0)=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>n<4?setTimeout(()=>loadImg(src+(src.includes('?')?'':'?')+'r',n+1).then(res,rej),800*(n+1)):rej();i.src=src;});
 
 let W=2,Hh=2,dpr=1;
 function resize(){dpr=Math.min(2,devicePixelRatio||1);W=Math.max(2,Math.round(innerWidth*dpr));Hh=Math.max(2,Math.round(innerHeight*dpr));cv.width=W;cv.height=Hh;}
