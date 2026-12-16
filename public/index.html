@@ -490,11 +490,13 @@ function paintBoard(){
   $('#bdMe').textContent=me?`ترتيبك ${ar(me.rank)} من ${ar(ONLINE?BOARD.total:1)} · وقتك ${fmtMs(me.ms)}`:(G.phase==='board'?'':'');
   const w=BOARD.winner,iAmWinner=!ONLINE?G.phase==='board'||G.phase==='control':(w&&w.pid===G.pid&&BOARD.status==='live');
   const bn=$('#bdBanner');
-  if(!ONLINE){bn.hidden=false;bn.textContent='هذي معاينة: لوحة النتائج المشتركة تشتغل بعد نشر الموقع على Netlify. جرّب التحكم بنفسك.';}
+  if(!ONLINE){bn.hidden=false;bn.textContent='هذي معاينة: لوحة النتائج المشتركة تشتغل في الموقع المنشور. جرّب التحكم بنفسك.';}
   else if(w&&BOARD.status==='live'){bn.hidden=false;bn.textContent=iAmWinner?`مبروك ${G.name}! أنت الفائز والإضاءة بيدك.`:`الفائز: ${w.name}، يتحكّم بإضاءة الملعب الحين.`;}
   else if(BOARD.status==='closed'){bn.hidden=false;bn.textContent='المسابقة مغلقة. انتظر إعلان الفائز.';}
   else bn.hidden=true;
-  $('#bControl').hidden=!iAmWinner;
+  const done=G.lv>=7&&(G.phase==='board'||G.phase==='control');
+  $('#bControl').hidden=!(iAmWinner||done);
+  $('#bControl').textContent=iAmWinner&&ONLINE?'تحكّم بإضاءة الملعب الحين':'جرّب إضاءة الملعب على جهازك';
 }
 async function refreshBoard(){if(!ONLINE){paintBoard();return;}const r=await api('board');if(r.board){BOARD=r;paintBoard();}}
 async function refreshLive(){
@@ -506,7 +508,7 @@ async function refreshLive(){
   $('#liveCap').textContent=live?`يتحكّم الآن: ${r.winner.name}`:'';
   if(live&&r.design&&!(G.phase==='control'&&MODE==='play'))setDesign(r.design);
   else if(!live&&MODE!=='play'&&L.mode===1)setOriginal(true);
-  if(G.phase==='control'&&MODE==='play'&&!(live&&r.winner.pid===G.pid)){G.phase='board';save();openBoard();}
+  if(G.phase==='control'&&MODE==='play'){const w=!!(live&&r.winner.pid===G.pid);if(w!==CTL_LIVE){CTL_LIVE=w;ctlNote();if(w)push();}}
 }
 function openBoard(){show('sBoard');$('#bBack').hidden=G.phase==='board'||G.phase==='control';refreshBoard();if(L.mode===0)setOriginal(true);}
 $('#bBoard0').addEventListener('click',()=>{openBoard();});
@@ -515,19 +517,20 @@ $('#bControl').addEventListener('click',()=>{G.phase='control';save();openContro
 $('#bCtlBoard').addEventListener('click',()=>{G.phase='board';save();openBoard();});
 
 /* ---- winner control ---- */
-let sendT=0;
+let sendT=0,CTL_LIVE=false;
+function ctlNote(){$('#ctlNote').textContent=!ONLINE?'معاينة: في الموقع المنشور يوصل تصميم الفائز مباشرة لغرفة التحكم.':CTL_LIVE?'أنت الفائز: أي تغيير تسوّيه يظهر مباشرة عند غرفة التحكم وعلى شاشة العرض.':'هذي تجربة على جهازك بس. لما يُعلن الفائز، تصميمه هو اللي يوصل لواجهة الملعب الحقيقية.';$('#ctlFb').textContent='';}
 function openControl(){
   const chips=(el,opts,key)=>{el.innerHTML=opts.map((o,i)=>`<button type="button" data-i="${i}">${o[0]}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)pick(key,+b.dataset.i);};};
   const sws=(el,key)=>{el.innerHTML=COLS.map((c,i)=>`<button type="button" data-i="${i}" style="--c:${c[1]}" aria-label="${c[0]}" title="${c[0]}"></button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)pick(key,+b.dataset.i);};};
   chips($('#cPe'),PXO,'pe');sws($('#cPc'),'pc');chips($('#cSe'),SMO,'se');sws($('#cSc'),'sc');sws($('#cBc'),'bc');sws($('#cRc'),'rc');
-  $('#ctlNote').textContent=ONLINE?'أي تغيير تسوّيه يظهر مباشرة عند غرفة التحكم وعلى شاشة العرض.':'معاينة: في الموقع المنشور يوصل تصميمك مباشرة لغرفة التحكم.';
+  const w=BOARD.winner;CTL_LIVE=!!(ONLINE&&w&&w.pid===G.pid&&BOARD.status==='live');ctlNote();
   if(!PXO[G.design.pe])G.design.pe=0;if(!SMO[G.design.se])G.design.se=0;
   syncD();setDesign(G.design);show('sControl');push();
 }
 function pick(key,i){G.design[key]=i;save();setDesign(G.design);syncD();clearTimeout(sendT);sendT=setTimeout(push,250);}
-async function push(){if(!ONLINE)return;const r=await api('design',{sid:G.sid,design:G.design});
+async function push(){if(!ONLINE||!CTL_LIVE)return;const r=await api('design',{sid:G.sid,design:G.design});
   $('#ctlFb').textContent=r.ok?'وصل للملعب ✓':(r.error==='notwinner'?'انتهى وقت تحكّمك.':'تعذّر الإرسال، جرّب مرة ثانية.');$('#ctlFb').className='fb '+(r.ok?'ok':'bad');
-  if(r.error==='notwinner'){G.phase='board';save();openBoard();}}
+  if(r.error==='notwinner'){CTL_LIVE=false;ctlNote();}}
 function syncD(){[['#cPe','pe'],['#cPc','pc'],['#cSe','se'],['#cSc','sc'],['#cBc','bc'],['#cRc','rc']].forEach(([s,k])=>$(s).querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.i===G.design[k])));}
 
 /* ---- admin ---- */
