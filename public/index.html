@@ -196,9 +196,9 @@ form.ans button{flex:none;min-width:96px;min-height:54px;border:0;border-radius:
 
 <script>
 {
-const IMG={base:"assets/base.webp?v=e01afa41",a:"assets/a.webp?v=122c6da5",b:"assets/b.webp?v=3d762736",c:"assets/c.webp?v=3038f95c",d:"assets/d.webp?v=7365010e"};
+const IMG={base:"assets/base.webp?v=37b7d1c0",a:"assets/a.webp?v=857c4964",b:"assets/b.webp?v=c4645298",c:"assets/c.webp?v=9e5fc1b5",d:"assets/d.webp?v=d4c384a7"};
 const LOCAL_HASHES=null;   // only in the offline preview; the live site checks answers on the server
-const IW=2560,IH=1707,DOME=[1318,760];
+const IW=1536,IH=1024,DOME=[768,530];
 const $=s=>document.querySelector(s);
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
@@ -247,10 +247,10 @@ function sha256(str){
 }
 
 /* ======== design options ======== */
-const COLS=[['ماجنتا','#ff0ca6'],['أحمر','#ff3b2f'],['ذهبي','#ffb000'],['أصفر','#fffe7a'],['أخضر','#00c25a'],['سماوي','#58ffe5'],['أزرق','#2f6bff'],['بنفسجي','#8a3bff'],['أبيض','#ffffff']];
+const COLS=[['ماجنتا','#ff0ca6'],['أحمر','#ff1a0d'],['ذهبي','#ffcb45'],['أصفر','#fffe7a'],['أخضر','#00c25a'],['سماوي','#02e6ff'],['أزرق','#2f6bff'],['بنفسجي','#8a3bff'],['أبيض','#ffffff']];
 const PXO=[['ثابت',0],['موجة',3],['دوّامة',2],['لمعان',5],['نار',6],['نبض',9],['مسح',11],['مطاردة',4]];
 const SMO=[['ثابت',0],['تنفّس',1],['مذنّب',3],['مطاردة',2],['وميض',6],['يتبع البكسلز',5]];
-const ORIGINAL={px:'#ff6952',sm:'#fffe7a',bs:'#58ffe5',rm:'#55a3ff'};
+const ORIGINAL={px:'#ff140b',sm:'#ffcb45',bs:'#02e6ff',rm:'#01c8ff'};
 
 /* ======== API (server on Netlify; preview falls back to local) ======== */
 let ONLINE=false;
@@ -264,7 +264,7 @@ async function detect(){if(!/^https?:$/.test(location.protocol))return false;con
 
 /* ======== state ======== */
 const KEY='as26-challenge-v2';
-let G={phase:'intro',lv:0,tries:[0,0,0,0,0,0,0],start:0,end:0,ms:0,sid:'',pid:'',name:'',design:{pe:0,pc:1,se:0,sc:3,bc:5,rc:6},local:[]};
+let G={phase:'intro',lv:0,tries:[0,0,0,0,0,0,0],start:0,end:0,ms:0,sid:'',pid:'',name:'',design:{pe:0,pc:1,se:0,sc:2,bc:5,rc:6},local:[]};
 try{if(location.hash==='#reset')localStorage.removeItem(KEY);const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.tries)G=Object.assign(G,s);}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(G));}catch(e){}};
 const MODE=location.hash==='#admin'?'admin':location.hash==='#live'?'live':'play';
@@ -313,7 +313,7 @@ void main(){
   if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.){gl_FragColor=vec4(.02,.023,.04,1.);return;}
   vec3 base=pow(texture2D(uBase,uv).rgb,vec3(2.2));
   vec2 dm=texture2D(uD,uv).rg;
-  base*=mix(1.,.6,dm.r*uLight);
+  base*=mix(1.,.35,dm.r*uLight);
   vec3 a=pow(texture2D(uA,uv).rgb,vec3(2.2));
   vec3 bb=texture2D(uB,uv).rgb;float BS=pow(bb.r,2.2),RM=pow(bb.g,2.2),wt=bb.b;
   vec3 cc=texture2D(uC,uv).rgb;float u=cc.r,kq=cc.g*15.,rid=cc.b;
@@ -331,7 +331,7 @@ void main(){
     sc=mix(smFx(sFx,sC,sPh,k,u,ps),smFx(sFx,sC,sPh,mod(k+1.,15.),u,ps),wb);
   }
   float rp=0.;
-  for(int i=0;i<8;i++){vec4 r=uRip[i];if(r.w>0.){vec2 d=ip-r.xy;d.y*=1.45;float e=length(d)-r.z*460.;rp+=exp(-e*e/1300.)*r.w;}}
+  for(int i=0;i<8;i++){vec4 r=uRip[i];if(r.w>0.){vec2 d=ip-r.xy;d.y*=1.45;float e=length(d)-r.z*280.;rp+=exp(-e*e/480.)*r.w;}}
   pc+=uRipC*rp*1.6;ps+=uRipC*rp*1.6;sc+=uRipC*rp*1.2;
   float f=uMode>.5?1.:smoothstep(0.,.03,uLit/15.*1.04-dm.g);
   float fr=uMode>.5?1.:smoothstep(14.,15.,uLit);
@@ -350,7 +350,9 @@ function initGL(){prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHAD
 function tex(img,unit,nearest){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);
   gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
-  const f=nearest?gl.NEAREST:gl.LINEAR;gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,f);
+  const f=nearest?gl.NEAREST:gl.LINEAR,pot=!nearest&&!(img.width&(img.width-1))&&!(img.height&(img.height-1));
+  if(pot)gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,pot?gl.LINEAR_MIPMAP_LINEAR:f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,f);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);}
 const loadImg=(src,n=0)=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>n<4?setTimeout(()=>loadImg(src+(src.includes('?')?'':'?')+'r',n+1).then(res,rej),800*(n+1)):rej();i.src=src;});
 
@@ -365,15 +367,15 @@ function layout(){
   if(hidden){aw=vw;ah=vh;ax=vw/2;ay=vh/2;}
   else if(wide){aw=r.left-16;ah=vh-60;ax=aw/2+8;ay=60+ah/2;}
   else{aw=vw;ah=Math.max(160,r.top-50);ax=vw/2;ay=50+ah/2;}
-  const s=hidden?Math.min(aw/2050,ah/1180):wide?Math.min(aw/2150,ah/1250):Math.min(aw/1950,ah/1120);
+  const s=hidden?Math.min(aw/1600,ah/950):wide?Math.min(aw/1640,ah/1000):Math.min(aw/1570,ah/940);
   vt.x=ax*dpr;vt.y=ay*dpr;vt.s=Math.max(0.1,s)*dpr;if(!view.s)Object.assign(view,vt);
 }
 
 /* lighting state */
-const L={mode:1,lit:0,litT:0,err:0,goal:-99,px:{fx:5,a:hx(ORIGINAL.px),b:hx('#ffffff'),ph:0,sp:.6},sm:{fx:0,c:hx(ORIGINAL.sm),ph:0,sp:.5},bc:hx(ORIGINAL.bs),rc:hx(ORIGINAL.rm),lvP:1,lvS:1,lvB:1,lvR:1};
+const L={mode:1,lit:0,litT:0,err:0,goal:-99,px:{fx:0,a:hx(ORIGINAL.px),b:hx('#ffffff'),ph:0,sp:.6},sm:{fx:0,c:hx(ORIGINAL.sm),ph:0,sp:.5},bc:hx(ORIGINAL.bs),rc:hx(ORIGINAL.rm),lvP:1,lvS:1,lvB:1,lvR:1};
 const RIP=[];
 function setDesign(d){L.mode=1;L.px.fx=PXO[d.pe][1];L.px.a=hx(COLS[d.pc][1]);L.px.b=hx('#ffffff');L.px.sp=1;L.sm.fx=SMO[d.se][1];L.sm.c=hx(COLS[d.sc][1]);L.sm.sp=1;L.bc=hx(COLS[d.bc][1]);L.rc=hx(COLS[d.rc][1]);L.lvP=L.lvS=L.lvB=L.lvR=1;}
-function setOriginal(fx){L.mode=1;L.px.fx=fx?5:0;L.px.a=hx(ORIGINAL.px);L.px.b=hx('#ffffff');L.px.sp=.6;L.sm.fx=0;L.sm.c=hx(ORIGINAL.sm);L.sm.sp=.5;L.bc=hx(ORIGINAL.bs);L.rc=hx(ORIGINAL.rm);L.lvP=L.lvS=L.lvB=L.lvR=1;}
+function setOriginal(fx){L.mode=1;L.px.fx=0;L.px.a=hx(ORIGINAL.px);L.px.b=hx('#ffffff');L.px.sp=.6;L.sm.fx=0;L.sm.c=hx(ORIGINAL.sm);L.sm.sp=.5;L.bc=hx(ORIGINAL.bs);L.rc=hx(ORIGINAL.rm);L.lvP=L.lvS=L.lvB=L.lvR=1;}
 function setPlay(){setOriginal(false);L.mode=0;L.sm.fx=1;L.sm.sp=.35;L.litT=G.lv*15/7;}
 if(/[?&]dbg/.test(location.search))window.__dbg={L,setDesign,setOriginal,setPlay,view,vt};
 
