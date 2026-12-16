@@ -196,7 +196,8 @@ form.ans button{flex:none;min-width:96px;min-height:54px;border:0;border-radius:
 
 <script>
 {
-const IMG={base:"assets/base.webp?v=d5545546",a:"assets/a.webp?v=857c4964",b:"assets/b.webp?v=c4645298",c:"assets/c.webp?v=9e5fc1b5",d:"assets/d.webp?v=d4c384a7"};
+const IMG={base:"assets/base.webp?v=73d8d6f4",a:"assets/a.webp?v=a0f91b84",b:"assets/b.webp?v=f7fa53c4",c:"assets/c.webp?v=13f11bcc",d:"assets/d.webp?v=dc5558ba"};
+const HQ=Math.min(innerWidth,innerHeight)>=700&&Math.max(innerWidth,innerHeight)*Math.min(2,devicePixelRatio||1)>=1800;
 const LOCAL_HASHES=null;   // only in the offline preview; the live site checks answers on the server
 const IW=1536,IH=1024,DOME=[768,530];
 const $=s=>document.querySelector(s);
@@ -248,8 +249,8 @@ function sha256(str){
 
 /* ======== design options ======== */
 const COLS=[['ماجنتا','#ff0ca6'],['أحمر','#ff1a0d'],['ذهبي','#ffcb45'],['أصفر','#fffe7a'],['أخضر','#00c25a'],['سماوي','#02e6ff'],['أزرق','#2f6bff'],['بنفسجي','#8a3bff'],['أبيض','#ffffff']];
-const PXO=[['ثابت',0],['موجة',3],['دوّامة',2],['لمعان',5],['نار',6],['نبض',9],['مسح',11],['مطاردة',4]];
-const SMO=[['ثابت',0],['تنفّس',1],['مذنّب',3],['مطاردة',2],['وميض',6],['يتبع البكسلز',5]];
+const PXO=[['ثابت',0],['موجة',3],['دوّامة',2],['لمعان',5],['نبض',9]];
+const SMO=[['ثابت',0],['تنفّس',1]];
 const ORIGINAL={px:'#ff140b',sm:'#ffcb45',bs:'#02e6ff',rm:'#01c8ff'};
 
 /* ======== API (server on Netlify; preview falls back to local) ======== */
@@ -374,7 +375,7 @@ function layout(){
 /* lighting state */
 const L={mode:1,lit:0,litT:0,err:0,goal:-99,px:{fx:0,a:hx(ORIGINAL.px),b:hx('#ffffff'),ph:0,sp:.6},sm:{fx:0,c:hx(ORIGINAL.sm),ph:0,sp:.5},bc:hx(ORIGINAL.bs),rc:hx(ORIGINAL.rm),lvP:1,lvS:1,lvB:1,lvR:1};
 const RIP=[];
-function setDesign(d){L.mode=1;L.px.fx=PXO[d.pe][1];L.px.a=hx(COLS[d.pc][1]);L.px.b=hx('#ffffff');L.px.sp=1;L.sm.fx=SMO[d.se][1];L.sm.c=hx(COLS[d.sc][1]);L.sm.sp=1;L.bc=hx(COLS[d.bc][1]);L.rc=hx(COLS[d.rc][1]);L.lvP=L.lvS=L.lvB=L.lvR=1;}
+function setDesign(d){d=Object.assign({},d);if(!PXO[d.pe])d.pe=0;if(!SMO[d.se])d.se=0;if(!COLS[d.pc])d.pc=1;if(!COLS[d.sc])d.sc=2;if(!COLS[d.bc])d.bc=5;if(!COLS[d.rc])d.rc=6;L.mode=1;L.px.fx=PXO[d.pe][1];L.px.a=hx(COLS[d.pc][1]);L.px.b=hx('#ffffff');L.px.sp=1;L.sm.fx=SMO[d.se][1];L.sm.c=hx(COLS[d.sc][1]);L.sm.sp=1;L.bc=hx(COLS[d.bc][1]);L.rc=hx(COLS[d.rc][1]);L.lvP=L.lvS=L.lvB=L.lvR=1;}
 function setOriginal(fx){L.mode=1;L.px.fx=0;L.px.a=hx(ORIGINAL.px);L.px.b=hx('#ffffff');L.px.sp=.6;L.sm.fx=0;L.sm.c=hx(ORIGINAL.sm);L.sm.sp=.5;L.bc=hx(ORIGINAL.bs);L.rc=hx(ORIGINAL.rm);L.lvP=L.lvS=L.lvB=L.lvR=1;}
 function setPlay(){setOriginal(false);L.mode=0;L.sm.fx=1;L.sm.sp=.35;L.litT=G.lv*15/7;}
 if(/[?&]dbg/.test(location.search))window.__dbg={L,setDesign,setOriginal,setPlay,view,vt};
@@ -520,6 +521,7 @@ function openControl(){
   const sws=(el,key)=>{el.innerHTML=COLS.map((c,i)=>`<button type="button" data-i="${i}" style="--c:${c[1]}" aria-label="${c[0]}" title="${c[0]}"></button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)pick(key,+b.dataset.i);};};
   chips($('#cPe'),PXO,'pe');sws($('#cPc'),'pc');chips($('#cSe'),SMO,'se');sws($('#cSc'),'sc');sws($('#cBc'),'bc');sws($('#cRc'),'rc');
   $('#ctlNote').textContent=ONLINE?'أي تغيير تسوّيه يظهر مباشرة عند غرفة التحكم وعلى شاشة العرض.':'معاينة: في الموقع المنشور يوصل تصميمك مباشرة لغرفة التحكم.';
+  if(!PXO[G.design.pe])G.design.pe=0;if(!SMO[G.design.se])G.design.se=0;
   syncD();setDesign(G.design);show('sControl');push();
 }
 function pick(key,i){G.design[key]=i;save();setDesign(G.design);syncD();clearTimeout(sendT);sendT=setTimeout(push,250);}
@@ -562,7 +564,8 @@ async function boot(){
 if(!gl){$('#load').textContent='المتصفح ما يدعم عرض الملعب (WebGL).';}
 else{
   try{initGL();}catch(err){$('#load').textContent='تعذّر تشغيل العرض.';}
-  Promise.all([IMG.base,IMG.a,IMG.b,IMG.c,IMG.d].map(loadImg)).then(([b,a,m,c,dd])=>{
+  const hq=HQ&&gl.getParameter(gl.MAX_TEXTURE_SIZE)>=4096,src=k=>hq&&['base','a','b'].includes(k)?IMG[k].replace('.webp','-hq.webp'):IMG[k];
+  Promise.all(['base','a','b','c','d'].map(k=>loadImg(src(k)))).then(([b,a,m,c,dd])=>{
     tex(b,0,false);tex(a,1,false);tex(m,2,false);tex(c,3,true);tex(dd,4,false);
     gl.uniform1i(U.uBase,0);gl.uniform1i(U.uA,1);gl.uniform1i(U.uB,2);gl.uniform1i(U.uC,3);gl.uniform1i(U.uD,4);
     ready=true;$('#load').classList.add('done');
